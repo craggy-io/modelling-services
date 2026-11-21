@@ -95,7 +95,7 @@ func handler(server *mcpsdk.Server) http.Handler {
 	mcp := mcpsdk.NewStreamableHTTPHandler(
 		func(*http.Request) *mcpsdk.Server { return server },
 		// Stateless with JSON responses: any instance answers any request,
-		// and proxies that buffer responses (Firebase Hosting) still work.
+		// and proxies that buffer responses still work.
 		&mcpsdk.StreamableHTTPOptions{Stateless: true, JSONResponse: true},
 	)
 	mux := http.NewServeMux()

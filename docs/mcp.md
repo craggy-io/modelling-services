@@ -70,12 +70,13 @@ modelling-mcp -editor http://localhost:5000/   # point model_open at another mod
 ```
 
 HTTP mode is stateless and answers with JSON rather than an event stream. Any instance can
-answer any request, and it works behind proxies that buffer responses, such as Firebase Hosting.
+answer any request, and it works behind proxies that buffer responses.
 Request bodies are capped at twice the model size limit. CORS is open because nothing uses
 cookies or credentials. `$PORT`, when set, selects HTTP mode on that port, as Cloud Run expects.
 
 The hosted server is the `cmd/modelling-mcp/Dockerfile` image on Cloud Run. models.craggy.io
-rewrites `/mcp` to it (see the website repository's `firebase.json`).
+forwards `/mcp` to it through the site's Cloudflare Worker (the website repository's
+`scripts/hosting.py`).
 
 ```bash
 docker build -f cmd/modelling-mcp/Dockerfile --build-arg VERSION=$(git rev-parse --short HEAD) -t modelling-mcp .

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+	"unicode"
 
 	"github.com/craggy-io/modelling-services/model"
 )
@@ -54,6 +55,21 @@ func Outline(m model.Model) string {
 			}
 			fmt.Fprintf(&b, "- `%s` %s `%s`: %s `%s`\n", e.From, arrow, e.To, oneLine(e.Label), e.ID)
 		}
+	}
+	return b.String()
+}
+
+// foldKey is s with every rune replaced by the least rune of its simple
+// case-folding orbit, so foldKey(a) == foldKey(b) exactly when
+// strings.EqualFold(a, b).
+func foldKey(s string) string {
+	var b strings.Builder
+	for _, r := range s {
+		least := r
+		for f := unicode.SimpleFold(r); f != r; f = unicode.SimpleFold(f) {
+			least = min(least, f)
+		}
+		b.WriteRune(least)
 	}
 	return b.String()
 }
@@ -135,18 +151,21 @@ func ParseOutline(src string) (model.Model, error) {
 	if len(paragraphs) > 1 {
 		m.Notes = strings.Join(paragraphs[1:], " ")
 	}
+	// An end is a node id, else the first node whose label matches it
+	// case-insensitively (strings.EqualFold). Both are looked up in maps:
+	// scanning the nodes for every relationship is quadratic in untrusted text.
+	byID, byLabel := map[string]bool{}, map[string]string{}
+	for _, n := range m.Nodes {
+		byID[n.ID] = true
+		if _, ok := byLabel[foldKey(n.Label)]; !ok {
+			byLabel[foldKey(n.Label)] = n.ID
+		}
+	}
 	resolve := func(name string) string {
-		for _, n := range m.Nodes {
-			if n.ID == name {
-				return n.ID
-			}
+		if byID[name] {
+			return name
 		}
-		for _, n := range m.Nodes {
-			if strings.EqualFold(n.Label, strings.TrimSpace(name)) {
-				return n.ID
-			}
-		}
-		return ""
+		return byLabel[foldKey(strings.TrimSpace(name))]
 	}
 	for _, e := range edges {
 		from, to := resolve(e.from), resolve(e.to)

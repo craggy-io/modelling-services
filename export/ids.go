@@ -12,10 +12,16 @@ type ids struct {
 	nodes map[string]string // raw name -> id
 	used  map[string]bool
 	edges map[string]bool
+	// nextNode and nextEdge are, per base id, the suffix unique tries first
+	// in used and edges: every smaller one is taken, so a repeated name costs
+	// O(1), not a scan of its earlier copies (imported text is untrusted and
+	// may repeat one name 100k times).
+	nextNode, nextEdge map[string]int
 }
 
 func newIDs() *ids {
-	return &ids{nodes: map[string]string{}, used: map[string]bool{}, edges: map[string]bool{}}
+	return &ids{nodes: map[string]string{}, used: map[string]bool{}, edges: map[string]bool{},
+		nextNode: map[string]int{}, nextEdge: map[string]int{}}
 }
 
 // node is the id for a raw node name: the name without an "n_" prefix when
@@ -29,13 +35,13 @@ func (x *ids) node(raw string) string {
 	if !model.ValidID(id) {
 		id = Slug(id)
 	}
-	id = unique(id, x.used)
+	id = unique(id, x.used, x.nextNode)
 	x.nodes[raw] = id
 	return id
 }
 
 // fresh is a new unique node id slugged from label.
-func (x *ids) fresh(label string) string { return unique(Slug(label), x.used) }
+func (x *ids) fresh(label string) string { return unique(Slug(label), x.used, x.nextNode) }
 
 // claim reserves an explicit node id, returning false if it is taken or
 // invalid.
@@ -49,14 +55,19 @@ func (x *ids) claim(id string) bool {
 }
 
 // edge is a new unique edge id "<from>--<to>".
-func (x *ids) edge(from, to string) string { return unique(cut(from+"--"+to), x.edges) }
+func (x *ids) edge(from, to string) string { return unique(cut(from+"--"+to), x.edges, x.nextEdge) }
 
-func unique(id string, used map[string]bool) string {
+// unique is id, or id with the first suffix "-2", "-3", … not in used, and
+// marks it used. Ids are only ever added to used, so the suffixes already
+// tried for id stay taken and the search resumes at next[id].
+func unique(id string, used map[string]bool, next map[string]int) string {
 	out := id
-	for n := 2; used[out]; n++ {
+	n := max(next[id], 2)
+	for ; used[out]; n++ {
 		suffix := "-" + strconv.Itoa(n)
 		out = cut(id[:min(len(id), 64-len(suffix))]) + suffix
 	}
+	next[id] = n
 	used[out] = true
 	return out
 }

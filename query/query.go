@@ -92,20 +92,29 @@ func step(ix *model.Index, id string, dir Direction) []string {
 	return out
 }
 
+// MaxPathSteps bounds the work one Paths call does. A model within the
+// limits can have exponentially many simple paths (a chain of parallel
+// edges), and hosts answer Paths for callers they don't trust, so the walk
+// stops after examining this many edges, counting each path it returns by
+// its length, and returns the paths found so far.
+const MaxPathSteps = 1_000_000
+
 // Paths are the simple paths from one node to another, each as the edge ids
 // it follows, following edges forward (undirected edges either way), at most
 // maxLen edges long and at most maxPaths of them, depth first in edge
-// document order.
+// document order, within MaxPathSteps.
 func Paths(ix *model.Index, from, to string, maxLen, maxPaths int) [][]string {
 	var out [][]string
 	visited := map[string]bool{from: true}
 	var path []string
+	steps := 0
 	var walk func(at string)
 	walk = func(at string) {
 		for _, eid := range ix.Touching(at) {
-			if len(out) >= maxPaths {
+			if len(out) >= maxPaths || steps >= MaxPathSteps {
 				return
 			}
+			steps++
 			e, _ := ix.Edge(eid)
 			next := ""
 			switch {
@@ -117,6 +126,7 @@ func Paths(ix *model.Index, from, to string, maxLen, maxPaths int) [][]string {
 				continue
 			}
 			if next == to {
+				steps += len(path)
 				out = append(out, append(append([]string(nil), path...), eid))
 				continue
 			}

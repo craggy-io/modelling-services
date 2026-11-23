@@ -12,20 +12,24 @@ import (
 // back m exactly.
 func Apply(m model.Model, ops []Op, l model.Limits) (model.Model, []Op, error) {
 	s := &state{m: m.Clone()}
-	var inverse []Op
+	// Each op's inverse comes before the earlier ops' inverses. They are
+	// collected in order and reversed once: prepending copies the whole list
+	// for every op, quadratic in a long (untrusted) op list.
+	var inverses [][]Op
 	for i, op := range ops {
 		inv, err := s.apply(op)
 		if err != nil {
 			err.Index = i
 			return m, nil, err
 		}
-		inverse = append(inv, inverse...)
+		inverses = append(inverses, inv)
 	}
 	if issues := s.m.Issues(l); len(issues) > 0 {
 		return m, nil, &Error{Index: -1, Code: issues[0].Code, Message: (&model.ValidationError{Issues: issues}).Error(), Issues: issues}
 	}
-	if inverse == nil {
-		inverse = []Op{}
+	inverse := []Op{}
+	for i := len(inverses) - 1; i >= 0; i-- {
+		inverse = append(inverse, inverses[i]...)
 	}
 	return s.m, inverse, nil
 }

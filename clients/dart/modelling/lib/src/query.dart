@@ -79,17 +79,24 @@ List<String> _step(ModelIndex ix, String id, Direction dir) {
   return out;
 }
 
+/// Bounds the work one [paths] call does, as Go's query.MaxPathSteps: the
+/// walk stops after examining this many edges, counting each path it returns
+/// by its length, and returns the paths found so far.
+const maxPathSteps = 1000000;
+
 /// The simple paths from [from] to [to], each as the edge ids it follows,
 /// following edges forward (undirected edges either way), at most [maxLen]
 /// edges long and at most [maxPaths] of them, depth first in edge document
-/// order.
+/// order, within [maxPathSteps].
 List<List<String>> paths(ModelIndex ix, String from, String to, int maxLen, int maxPaths) {
   final out = <List<String>>[];
   final visited = {from};
   final path = <String>[];
+  var steps = 0;
   void walk(String at) {
     for (final eid in ix.touching(at)) {
-      if (out.length >= maxPaths) return;
+      if (out.length >= maxPaths || steps >= maxPathSteps) return;
+      steps++;
       final e = ix.edge(eid)!;
       final String next;
       if (e.from == at) {
@@ -100,6 +107,7 @@ List<List<String>> paths(ModelIndex ix, String from, String to, int maxLen, int 
         continue;
       }
       if (next == to) {
+        steps += path.length;
         out.add([...path, eid]);
         continue;
       }

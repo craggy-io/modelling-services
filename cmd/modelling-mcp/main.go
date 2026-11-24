@@ -7,18 +7,28 @@
 //
 // With neither -http nor $PORT set it speaks stdio. $PORT (as Cloud Run sets
 // it) serves HTTP on that port.
+//
+// The HTTP deployment is a public, unauthenticated, stateless compute
+// endpoint by default: it stores nothing, but anyone who can reach it
+// can spend CPU on documents up to the model size limit. Set
+// MODELLING_MCP_TOKEN to require "Authorization: Bearer <token>" on
+// /mcp. Per-client-IP rate limiting always applies.
 package main
 
 import (
 	"context"
+	"crypto/subtle"
 	"errors"
 	"flag"
 	"fmt"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
 	"runtime/debug"
+	"strings"
+	"sync"
 	"syscall"
 	"time"
 
@@ -99,9 +109,69 @@ func handler(server *mcpsdk.Server) http.Handler {
 		&mcpsdk.StreamableHTTPOptions{Stateless: true, JSONResponse: true},
 	)
 	mux := http.NewServeMux()
-	mux.Handle("/mcp", cors(http.MaxBytesHandler(mcp, maxBody)))
+	mux.Handle("/mcp", cors(rateLimit(bearerAuth(http.MaxBytesHandler(mcp, maxBody)))))
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) { fmt.Fprintln(w, "ok") })
 	return mux
+}
+
+// bearerAuth requires MODELLING_MCP_TOKEN as a bearer token when set.
+func bearerAuth(next http.Handler) http.Handler {
+	token := os.Getenv("MODELLING_MCP_TOKEN")
+	if token == "" {
+		return next
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
+		if !ok || subtle.ConstantTimeCompare([]byte(got), []byte(token)) != 1 {
+			w.Header().Set("WWW-Authenticate", "Bearer")
+			http.Error(w, "unauthorized", http.StatusUnauthorized)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+// rateLimit bounds requests per client IP (fixed one-minute window).
+// Behind Cloud Run the client IP is the last X-Forwarded-For hop the
+// platform appended; RemoteAddr is the fallback.
+var (
+	rateMu     sync.Mutex
+	rateCounts = map[string]int{}
+	rateWindow time.Time
+)
+
+const ratePerMinute = 120
+
+func rateLimit(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		ip := clientIP(r)
+		rateMu.Lock()
+		if time.Since(rateWindow) > time.Minute {
+			rateCounts = map[string]int{}
+			rateWindow = time.Now()
+		}
+		rateCounts[ip]++
+		n := rateCounts[ip]
+		rateMu.Unlock()
+		if n > ratePerMinute {
+			w.Header().Set("Retry-After", "60")
+			http.Error(w, "rate limited", http.StatusTooManyRequests)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func clientIP(r *http.Request) string {
+	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+		parts := strings.Split(xff, ",")
+		return strings.TrimSpace(parts[len(parts)-1])
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err == nil {
+		return host
+	}
+	return r.RemoteAddr
 }
 
 // cors lets browser-based MCP clients call the server. Nothing here uses
@@ -111,7 +181,7 @@ func cors(next http.Handler) http.Handler {
 		h := w.Header()
 		h.Set("Access-Control-Allow-Origin", "*")
 		h.Set("Access-Control-Allow-Methods", "POST, GET, DELETE, OPTIONS")
-		h.Set("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID")
+		h.Set("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Protocol-Version, Mcp-Session-Id, Last-Event-ID")
 		h.Set("Access-Control-Expose-Headers", "Mcp-Session-Id")
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(http.StatusNoContent)

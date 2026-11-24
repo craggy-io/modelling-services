@@ -18,6 +18,38 @@ var (
 	edgeColumns = []string{"id", "from", "to", "label", "kind", "undirected", "notes", "tags", "properties"}
 )
 
+// defangCell neutralizes a cell a spreadsheet would read as a formula
+// (leading =, +, -, @, tab or CR) by prefixing a single quote, per
+// OWASP CSV-injection guidance. undefangCell removes it again on import.
+func defangCell(s string) string {
+	if s == "" {
+		return s
+	}
+	switch s[0] {
+	case '=', '+', '-', '@', '\t', '\r':
+		return "'" + s
+	}
+	return s
+}
+
+func undefangCell(s string) string {
+	if len(s) >= 2 && s[0] == '\'' {
+		switch s[1] {
+		case '=', '+', '-', '@', '\t', '\r':
+			return s[1:]
+		}
+	}
+	return s
+}
+
+func defangRow(row []string) []string {
+	out := make([]string, len(row))
+	for i, c := range row {
+		out[i] = defangCell(c)
+	}
+	return out
+}
+
 // CSV writes m's nodes and edges as two tables. Tags are joined with ";";
 // properties are one canonical JSON object. Evidence, links and views are not
 // written.
@@ -30,7 +62,7 @@ func CSV(m model.Model) (nodes, edges []byte, err error) {
 		if err != nil {
 			return nil, nil, err
 		}
-		_ = nw.Write([]string{n.ID, n.Label, n.Parent, n.Kind, n.Notes, strings.Join(n.Tags, ";"), props})
+		_ = nw.Write(defangRow([]string{n.ID, n.Label, n.Parent, n.Kind, n.Notes, strings.Join(n.Tags, ";"), props}))
 	}
 	_ = ew.Write(edgeColumns)
 	for _, e := range m.Edges {
@@ -38,7 +70,7 @@ func CSV(m model.Model) (nodes, edges []byte, err error) {
 		if err != nil {
 			return nil, nil, err
 		}
-		_ = ew.Write([]string{e.ID, e.From, e.To, e.Label, e.Kind, strconv.FormatBool(e.Undirected), e.Notes, strings.Join(e.Tags, ";"), props})
+		_ = ew.Write(defangRow([]string{e.ID, e.From, e.To, e.Label, e.Kind, strconv.FormatBool(e.Undirected), e.Notes, strings.Join(e.Tags, ";"), props}))
 	}
 	nw.Flush()
 	ew.Flush()
@@ -103,7 +135,7 @@ func readTable(data []byte, name string, required ...string) ([][]string, func([
 	}
 	col := func(row []string, name string) string {
 		if i, ok := at[name]; ok && i < len(row) {
-			return strings.TrimSpace(row[i])
+			return undefangCell(strings.TrimSpace(row[i]))
 		}
 		return ""
 	}

@@ -2,7 +2,7 @@
 // relationships · M changed from the base"), the overlay legend and the
 // latest notice (a refused gesture, a failed save, an export).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

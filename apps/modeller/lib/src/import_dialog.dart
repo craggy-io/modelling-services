@@ -1,6 +1,6 @@
 // import_dialog.dart: paste Mermaid or outline text and read it as a model.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 enum _Format { mermaid, outline }

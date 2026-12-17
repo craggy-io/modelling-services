@@ -2,7 +2,7 @@
 // a diff of the payment app against its revision, and a findings overlay),
 // read-only, side by side. The manual test bed and screenshot source.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling_flutter/modelling_flutter.dart';
 
 import 'samples.dart';

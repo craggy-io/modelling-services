@@ -5,7 +5,7 @@
 // docked inspector (ModelHooks.onInspect) gets the selection instead of a
 // dialog.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

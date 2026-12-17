@@ -2,7 +2,7 @@
 // the user types (consecutive label edits merge into one undo step), and
 // typed property editors driven by the profile.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 import '../chrome/model_chrome.dart';

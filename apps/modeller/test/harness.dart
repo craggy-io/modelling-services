@@ -1,7 +1,7 @@
 // harness.dart: booting the modeller in widget tests, and finding its
 // title, dirty marker, counts and status notice.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:modeller/src/host.dart';

@@ -1,7 +1,7 @@
 // material_chrome.dart: ModelChrome built from Material widgets, coloured
 // from the nearest ModelTheme so it suits the board in light and dark.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/model_theme.dart';
 import 'material_menu.dart';

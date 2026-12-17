@@ -2,7 +2,7 @@
 // pick its kind from the profile (kinds allowed between the two ends), or
 // give it a label when there is no profile.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

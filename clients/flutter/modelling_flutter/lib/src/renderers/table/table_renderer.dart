@@ -2,7 +2,7 @@
 // the profile's properties as columns; sort by any column, filter rows,
 // and edit inline (unless read-only) through undoable operations.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../chrome/model_chrome.dart';
 import '../../controller/model_controller.dart';

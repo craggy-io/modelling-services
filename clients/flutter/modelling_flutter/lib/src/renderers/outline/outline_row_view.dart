@@ -1,7 +1,7 @@
 // outline_row_view.dart: one outline row: an area (fold toggle, label or
 // rename field, kind, marks, inspect) or a relationship under its area.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../chrome/model_chrome.dart';
 import '../../controller/model_controller.dart';

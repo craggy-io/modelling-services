@@ -2,7 +2,7 @@
 // relationships, changes from the base), lint counts, the latest notice,
 // the overlay picker and legend, the board zoom and the saved state.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

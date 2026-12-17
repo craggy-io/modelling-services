@@ -3,7 +3,7 @@
 // colours in profile order; without a profile, a few generic kinds are
 // offered by the palette and any other kind gets a stable colour.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 import '../theme/model_theme.dart';

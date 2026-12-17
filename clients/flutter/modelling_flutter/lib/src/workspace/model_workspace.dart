@@ -1,7 +1,7 @@
 // model_workspace.dart: the toolbar, status line and active renderer for one
 // controller, with the host's theme, chrome and hooks (design §7.5).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

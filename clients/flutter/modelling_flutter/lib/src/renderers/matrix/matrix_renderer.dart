@@ -3,7 +3,7 @@
 // relationships from its row's area to its column's. Click a cell to list
 // them; each can be inspected.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../chrome/model_chrome.dart';
 import '../../controller/model_controller.dart';

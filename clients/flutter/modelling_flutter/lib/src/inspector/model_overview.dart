@@ -2,7 +2,7 @@
 // model's title, subject and notes (editable), its profile, a summary of
 // what is in it and its lint findings, each of which selects its element.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 import '../chrome/model_chrome.dart';

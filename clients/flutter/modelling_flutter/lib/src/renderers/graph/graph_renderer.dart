@@ -3,7 +3,7 @@
 // layered auto layout, and positions saved in the view by dragging.
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 import '../../chrome/model_chrome.dart';

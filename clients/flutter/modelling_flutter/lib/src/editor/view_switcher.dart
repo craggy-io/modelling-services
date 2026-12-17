@@ -3,7 +3,7 @@
 // rounded rectangle concentric with the track. With [compact] it is a
 // single menu button.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

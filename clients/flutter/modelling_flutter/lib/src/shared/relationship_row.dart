@@ -2,7 +2,7 @@
 // its palette circle, label and ends, with change and lint marks. Used by
 // the blocks relationships list, the inspector and the outline.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 import '../controller/model_controller.dart';

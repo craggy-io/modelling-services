@@ -2,7 +2,7 @@
 // each with delete, then opening a file), and the choice after a save
 // conflict.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling_flutter/modelling_flutter.dart';
 
 import 'host.dart';

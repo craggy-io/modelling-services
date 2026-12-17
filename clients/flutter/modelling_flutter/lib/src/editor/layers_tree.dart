@@ -3,7 +3,7 @@
 // another to move it inside (middle) or beside it (top or bottom edge), or
 // drop a palette kind on a row to add a child there.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../controller/model_controller.dart';
 import '../controller/model_editing.dart';

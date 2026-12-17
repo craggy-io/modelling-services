@@ -3,7 +3,7 @@
 // slides away. Narrow, it is a drawer over the board with a scrim. Panel
 // widths are remembered for the session.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/model_theme.dart';
 

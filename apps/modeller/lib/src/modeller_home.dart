@@ -9,7 +9,7 @@
 // before they are discarded. A model linked in the page address opens
 // first, unsaved.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 import 'package:modelling_flutter/modelling_flutter.dart';
 

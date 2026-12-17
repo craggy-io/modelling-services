@@ -2,7 +2,7 @@
 // each area (design §7.2). Lazy, narrow-screen friendly, fully keyboard
 // editable, and the accessible fallback for the other renderers.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../../chrome/model_chrome.dart';

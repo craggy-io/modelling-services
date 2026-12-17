@@ -1,7 +1,7 @@
 // agent_dialog.dart: how to connect an AI agent to the modelling MCP
 // server, each setup line with a copy button.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 /// The hosted MCP server's address.

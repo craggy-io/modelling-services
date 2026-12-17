@@ -3,7 +3,7 @@
 // model linked in the address (`#m=...`) opens at start, and a page that
 // defines window.modellingHost adds its account and saved models.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'src/model_link.dart';

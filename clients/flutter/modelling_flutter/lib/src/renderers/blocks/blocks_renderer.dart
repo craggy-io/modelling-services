@@ -1,7 +1,7 @@
 // blocks_renderer.dart: the default renderer: nested area blocks with
 // relationship dots (a port of labs' CraggyModelView, theme.md §5.17).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../controller/model_controller.dart';
 import '../../theme/model_theme.dart';

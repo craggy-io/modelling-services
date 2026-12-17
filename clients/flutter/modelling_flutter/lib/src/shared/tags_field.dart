@@ -4,7 +4,7 @@
 // the field keeps what was typed. Every change goes out as the whole new
 // list, so the caller commits it as one undoable edit.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../chrome/model_chrome.dart';

@@ -3,7 +3,7 @@
 // a menu with the account page and sign-out. Without a host account it
 // draws nothing.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling_flutter/modelling_flutter.dart';
 
 import 'host.dart';

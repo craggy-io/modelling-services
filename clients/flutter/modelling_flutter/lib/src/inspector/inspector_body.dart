@@ -1,7 +1,7 @@
 // inspector_body.dart: what the inspector shows for an area or a
 // relationship, in the dialog and in the editor's docked panel alike.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 import '../chrome/model_chrome.dart';

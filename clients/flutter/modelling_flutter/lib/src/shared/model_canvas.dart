@@ -2,7 +2,7 @@
 // renderers draw on (design §7.6): zoom in, out and to fit, and the part
 // of the drawing in view, so renderers cull what they build and paint.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../theme/model_theme.dart';

@@ -2,7 +2,7 @@
 // nested areas with the connector painter over them, paging, the
 // relationships list, keyboard navigation and the editing gestures.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../../chrome/model_chrome.dart';

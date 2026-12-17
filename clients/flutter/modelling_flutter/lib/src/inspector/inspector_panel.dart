@@ -3,7 +3,7 @@
 // the same sections as the dialog; with nothing selected, the model
 // overview.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modelling/modelling.dart' hide View;
 
 import '../chrome/model_chrome.dart';

@@ -5,7 +5,7 @@
 // preview shows where it would land, and this card lights up when a drag
 // would land inside it.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../chrome/model_chrome.dart';
 import '../../controller/model_controller.dart';

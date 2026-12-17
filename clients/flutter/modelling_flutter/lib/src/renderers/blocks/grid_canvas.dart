@@ -5,7 +5,7 @@
 // a drag previews landing beside or inside it; on the bare canvas it puts
 // the area at the top level (or in the drilled-in area).
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../chrome/model_chrome.dart';
 import '../../controller/model_controller.dart';

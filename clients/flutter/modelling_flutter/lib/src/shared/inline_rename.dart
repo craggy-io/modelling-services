@@ -1,7 +1,7 @@
 // inline_rename.dart: the text field that replaces a label while renaming
 // in place: Enter or leaving the field commits, Escape cancels.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../chrome/model_chrome.dart';

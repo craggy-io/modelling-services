@@ -2,7 +2,7 @@
 // rename), its relationship dots, its edit menu and the dashed outline of a
 // removed (ghost) area.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../chrome/model_chrome.dart';
 import '../../controller/model_controller.dart';

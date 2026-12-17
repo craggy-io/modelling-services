@@ -1,7 +1,7 @@
 // workspace_toolbar.dart: "Find area", "Changed only", renderer switcher,
 // overlay picker, undo/redo/save when editable, and the export menu.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

@@ -2,7 +2,7 @@
 // a themed panel of compact rows with leading icons, right-aligned shortcut
 // hints, dividers and same-styled submenus, on Material's MenuAnchor.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/model_theme.dart';
 import '../workspace/model_shortcuts.dart';

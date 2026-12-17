@@ -3,7 +3,7 @@
 // and colour. Drag a tile onto the board or onto an area to add a child of
 // that kind; click it to add inside the selected area.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../chrome/model_chrome.dart';
 import '../controller/model_controller.dart';

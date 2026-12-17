@@ -1,7 +1,7 @@
 // relationships_list.dart: the collapsible "Relationships · N" list under
 // the board (theme.md §5.17); hovering a row previews its connector.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../controller/model_controller.dart';
 import '../../shared/relationship_row.dart';
